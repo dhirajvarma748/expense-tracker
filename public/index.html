@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        
+        <div class="stats">
+            <div class="card">
+                <h3>Total-spending</h3>
+                <p id="total-spending">₹0</p>
+            </div>
+            <div class="card">
+                <h3>This Month</h3>
+                <p id="monthly-spending">₹0</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="search-bar" placeholder="Search expenses...">
+            <select id="filter-category">
+                <option value="All">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Movie">Movie</option>
+                <option value="Bills">Bills</option>
+                <option value="Others">Others</option>
+            </select>
+        </div>
+
+        <form id="expense-form">
+            <input type="hidden" id="expense-id">
+            
+            <div class="input-group">
+                <input type="text" id="expense-title" placeholder="Expense Title (e.g., Movie)" required>
+                <input type="number" id="expense-amount" placeholder="Amount (₹)" required>
+            </div>
+
+            <div class="input-group">
+                <select id="expense-category" required>
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Movie">Movie</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Others">Others</option>
+                </select>
+                <input type="date" id="expense-date" required>
+            </div>
+
+            <button type="submit" id="submit-btn">Add Expense</button>
+        </form>
+
+        <table class="expense-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="expense-list">
+                </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
